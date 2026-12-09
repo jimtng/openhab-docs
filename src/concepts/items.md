@@ -143,11 +143,13 @@ Such metadata can be attached to Items using disjunct namespaces so they won't c
 Each metadata entry has a main value and optionally additional key/value pairs.
 There can be metadata attached to an Item for as many namespaces as desired, like in the following example:
 
+```java
 Switch MyFan "My Fan" { homekit="Fan.v2", alexa="Fan" [ type="oscillating", speedSteps=3 ] }
+```
 
-The metdata can be included with the channel linking, an Alexa metadata mapping is added after the channel linking separated with a comma in the example for a ZWave switch below.
+The metadata can be included with the channel linking, an Alexa metadata mapping is added after the channel linking separated with a comma in the example for a ZWave switch below.
 
-```shell
+```java
 Switch LightSwitch "Light Switch" {channel="zwave:device:22c99d1e:node3:switch_binary", alexa="PowerController.powerState"}
 ```
 
