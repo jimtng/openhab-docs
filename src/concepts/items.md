@@ -11,22 +11,22 @@ Items have a state and are used through events.
 
 The following Item types are currently available (alphabetical order):
 
-| Item Name                | Description                                                        | Command Types                                       |
-| ------------------------ | ------------------------------------------------------------------ | --------------------------------------------------- |
-| Call                     | Identify phone calls                                               | Refresh                                             |
-| Color                    | Color information (RGB)                                            | OnOff, IncreaseDecrease, Percent, HSB, Refresh      |
-| Contact                  | Item storing status of e.g. door/window contacts                   | OpenClosed, Refresh                                 |
-| DateTime                 | Stores date and time                                               | DateTime                                            |
-| Dimmer                   | Item carrying a percentage value for dimmers                       | OnOff, IncreaseDecrease, Percent, Refresh           |
-| Group                    | Item to nest other Items / collect them in Groups                  | -                                                   |
-| Image                    | Holds the binary data of an image                                  | Refresh                                             |
-| Location                 | Stores GPS coordinates                                             | Point, Refresh                                      |
-| Number                   | Stores values in number format, takes an optional dimension suffix | Decimal, Refresh                                    |
-| Number:&lt;dimension&gt; | like Number, additional dimension information for unit support     | Quantity, Refresh                                   |
-| Player                   | Allows to control players (e.g. audio players)                     | PlayPause, NextPrevious, RewindFastforward, Refresh |
-| Rollershutter            | Typically used for blinds                                          | UpDown, StopMove, Percent, Refresh                  |
-| String                   | Stores texts                                                       | String, Refresh                                     |
-| Switch                   | Typically used for lights (on/off)                                 | OnOff, Refresh                                      |
+| Item Name              | Description                                                        | State Types                      | Command Types                                               |
+|------------------------|--------------------------------------------------------------------|----------------------------------|-------------------------------------------------------------|
+| `Call`                 | Identify phone calls                                               | `StringList`                     | `Refresh`                                                   |
+| `Color`                | Color information (RGB)                                            | `HSB`                            | `OnOff`, `IncreaseDecrease`, `Percent`, `HSB`, `Refresh`    |
+| `Contact`              | Item storing status of e.g. door/window contacts                   | `OpenClosed`                     | `Refresh`                                                   |
+| `DateTime`             | Stores date and time                                               | `DateTime`                       | `DateTime`, `Refresh`                                       |
+| `Dimmer`               | Item carrying a percentage value for dimmers                       | `Percent`                        | `OnOff`, `IncreaseDecrease`, `Percent`, `Refresh`           |
+| `Group`                | Item to nest other Items / collect them in Groups                  | _See below_                      | -                                                           |
+| `Image`                | Holds the binary data of an image                                  | `Raw`                            | `Refresh`                                                   |
+| `Location`             | Stores GPS coordinates                                             | `Point`                          | `Point`, `Refresh`                                          |
+| `Number`               | Stores values in number format, takes an optional dimension suffix | `Decimal`                        | `Decimal`, `Refresh`                                        |
+| `Number`:`<dimension>` | like `Number`, additional dimension information for unit support   | `Quantity`                       | `Quantity`, `Refresh`                                       |
+| `Player`               | Allows to control players (e.g. audio players)                     | `PlayPause`, `RewindFastForward` | `PlayPause`, `NextPrevious`, `RewindFastforward`, `Refresh` |
+| `Rollershutter`        | Typically used for blinds                                          | `Percent`                        | `UpDown`, `StopMove`, `Percent`, `Refresh`                  |
+| `String`               | Stores texts                                                       | `String`                         | `String`, `Refresh`                                         |
+| `Switch`               | Typically used for lights (on/off)                                 | `OnOff`                          | `OnOff`, `Refresh`                                          |
 
 ## Group Items
 
@@ -96,6 +96,10 @@ HSB string values consist of three comma-separated values for hue (0-360°), sat
 
 `PointType` strings consist of three `DecimalType`s separated by commas, indicating latitude and longitude in degrees, and altitude in meters respectively.
 
+### RawType
+
+`RawType` contains binary data such as images, documents, sounds etc.
+
 ### Enum Types
 
 | Type                  | Supported Values        |
@@ -109,6 +113,11 @@ HSB string values consist of three comma-separated values for hue (0-360°), sat
 | RefreshType           | `REFRESH`               |
 | StopMoveType          | `STOP`, `MOVE`          |
 | UpDownType            | `UP`, `DOWN`            |
+
+### UnDefType
+
+`UnDefType` represents an Item state that has no defined value and can apply to any Item.
+See [Item State](/docs/configuration/items.html#state) for an explanation of `NULL` and `UNDEF` and examples.
 
 ## A note on Items which accept multiple state data types
 
